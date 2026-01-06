@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      case_studies: {
+        Row: {
+          category: string
+          content: string | null
+          created_at: string | null
+          id: string
+          image_url: string | null
+          published: boolean | null
+          read_time: number | null
+          slug: string
+          summary: string | null
+          title: string
+        }
+        Insert: {
+          category: string
+          content?: string | null
+          created_at?: string | null
+          id?: string
+          image_url?: string | null
+          published?: boolean | null
+          read_time?: number | null
+          slug: string
+          summary?: string | null
+          title: string
+        }
+        Update: {
+          category?: string
+          content?: string | null
+          created_at?: string | null
+          id?: string
+          image_url?: string | null
+          published?: boolean | null
+          read_time?: number | null
+          slug?: string
+          summary?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           created_at: string
@@ -79,14 +118,19 @@ export type Database = {
       programs: {
         Row: {
           benefits: string[] | null
+          capital: string | null
           category: Database["public"]["Enums"]["program_category"]
           country: string
           created_at: string
+          currency: string | null
           description: string
+          faqs: Json | null
           id: string
           image_url: string | null
           investment_amount: string
+          investment_options: Json | null
           is_new: boolean | null
+          languages: string[] | null
           process_steps: string[] | null
           region: string
           requirements: string[] | null
@@ -96,17 +140,23 @@ export type Database = {
           timeline: string
           title: string
           updated_at: string
+          visa_free_countries: number | null
         }
         Insert: {
           benefits?: string[] | null
+          capital?: string | null
           category: Database["public"]["Enums"]["program_category"]
           country: string
           created_at?: string
+          currency?: string | null
           description: string
+          faqs?: Json | null
           id?: string
           image_url?: string | null
           investment_amount: string
+          investment_options?: Json | null
           is_new?: boolean | null
+          languages?: string[] | null
           process_steps?: string[] | null
           region: string
           requirements?: string[] | null
@@ -116,17 +166,23 @@ export type Database = {
           timeline: string
           title: string
           updated_at?: string
+          visa_free_countries?: number | null
         }
         Update: {
           benefits?: string[] | null
+          capital?: string | null
           category?: Database["public"]["Enums"]["program_category"]
           country?: string
           created_at?: string
+          currency?: string | null
           description?: string
+          faqs?: Json | null
           id?: string
           image_url?: string | null
           investment_amount?: string
+          investment_options?: Json | null
           is_new?: boolean | null
+          languages?: string[] | null
           process_steps?: string[] | null
           region?: string
           requirements?: string[] | null
@@ -136,6 +192,82 @@ export type Database = {
           timeline?: string
           title?: string
           updated_at?: string
+          visa_free_countries?: number | null
+        }
+        Relationships: []
+      }
+      quiz_responses: {
+        Row: {
+          answers: Json
+          created_at: string | null
+          email: string | null
+          id: string
+          recommended_programs: string[] | null
+        }
+        Insert: {
+          answers: Json
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          recommended_programs?: string[] | null
+        }
+        Update: {
+          answers?: Json
+          created_at?: string | null
+          email?: string | null
+          id?: string
+          recommended_programs?: string[] | null
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          id: string
+          key: string
+          updated_at: string | null
+          value: Json
+        }
+        Insert: {
+          id?: string
+          key: string
+          updated_at?: string | null
+          value: Json
+        }
+        Update: {
+          id?: string
+          key?: string
+          updated_at?: string | null
+          value?: Json
+        }
+        Relationships: []
+      }
+      team_members: {
+        Row: {
+          bio: string | null
+          created_at: string | null
+          id: string
+          image_url: string | null
+          name: string
+          order_index: number | null
+          role: string
+        }
+        Insert: {
+          bio?: string | null
+          created_at?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          order_index?: number | null
+          role: string
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          order_index?: number | null
+          role?: string
         }
         Relationships: []
       }
