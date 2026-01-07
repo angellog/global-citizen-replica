@@ -335,7 +335,7 @@ export default function ProgramDetail() {
                 <p className="text-muted-foreground text-sm mb-6">
                   Fill out the form below and our team will reach out to discuss your options.
                 </p>
-                <ContactForm programId={program.id} programTitle={program.title} />
+                <ContactForm programId={program.id} />
               </div>
             </div>
           </div>

@@ -17,7 +17,7 @@ const authSchema = z.object({
 
 export default function Auth() {
   const navigate = useNavigate();
-  const { user, loading } = useAuth();
+  const { user, isLoading } = useAuth();
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,10 +26,10 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
   useEffect(() => {
-    if (!loading && user) {
+    if (!isLoading && user) {
       navigate("/");
     }
-  }, [user, loading, navigate]);
+  }, [user, isLoading, navigate]);
 
   const validateForm = () => {
     try {
@@ -104,7 +104,7 @@ export default function Auth() {
     }
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
       <Layout>
         <div className="min-h-[60vh] flex items-center justify-center">

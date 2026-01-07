@@ -5,7 +5,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const navigation = [
-  { name: "Programs", href: "/#programs" },
+  { name: "Programs", href: "/programs" },
+  { name: "Services", href: "/services" },
+  { name: "Case Studies", href: "/case-studies" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
