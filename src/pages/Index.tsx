@@ -9,19 +9,38 @@ import { TeamSection } from "@/components/home/TeamSection";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { QuizCTA } from "@/components/home/QuizCTA";
 import { CTA } from "@/components/home/CTA";
+import { MediaLogos } from "@/components/home/MediaLogos";
+import { ScrollAnimationWrapper } from "@/components/home/ScrollAnimationWrapper";
 
 const Index = () => {
   return (
     <Layout>
       <Hero />
-      <TrackRecord />
-      <ProgramsSection />
-      <ProcessSteps />
-      <WhyUs />
-      <ServicesPreview />
-      <TeamSection />
-      <CaseStudiesSection />
-      <QuizCTA />
+      <MediaLogos />
+      <ScrollAnimationWrapper>
+        <TrackRecord />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper>
+        <ProgramsSection />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper>
+        <ProcessSteps />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper>
+        <WhyUs />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper>
+        <ServicesPreview />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper>
+        <TeamSection />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper>
+        <CaseStudiesSection />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper>
+        <QuizCTA />
+      </ScrollAnimationWrapper>
       <CTA />
     </Layout>
   );
