@@ -92,9 +92,10 @@ export default function CaseStudies() {
   return (
     <Layout>
       {/* Hero */}
-      <section className="py-24 hero-gradient">
+      <section className="py-20 hero-gradient">
         <div className="container-tight text-center">
-          <h1 className="text-4xl sm:text-5xl font-bold text-hero-foreground mb-6">
+          <p className="text-primary font-medium mb-3">Case Studies</p>
+          <h1 className="text-4xl sm:text-5xl font-bold text-hero-foreground mb-4">
             Client Success Stories
           </h1>
           <p className="text-hero-foreground/70 text-lg max-w-2xl mx-auto">
@@ -104,15 +105,16 @@ export default function CaseStudies() {
       </section>
 
       {/* Filters */}
-      <section className="py-8 border-b">
+      <section className="py-6 border-b bg-card/50">
         <div className="container-tight">
           <div className="flex flex-wrap gap-2 justify-center">
             {categories.map((category) => (
               <Button
                 key={category}
-                variant={selectedCategory === category ? "default" : "outline"}
+                variant={selectedCategory === category ? "default" : "ghost"}
                 size="sm"
                 onClick={() => setSelectedCategory(category)}
+                className={selectedCategory === category ? "" : "hover:bg-primary/10 hover:text-primary"}
               >
                 {category}
               </Button>
@@ -137,32 +139,34 @@ export default function CaseStudies() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredStudies.map((study) => (
+              {filteredStudies.map((study, index) => (
                 <Link
                   key={study.id}
                   to={`/case-studies/${study.slug}`}
-                  className="group"
+                  className="group animate-fade-in"
+                  style={{ animationDelay: `${index * 50}ms` }}
                 >
-                  <article className="bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg h-full flex flex-col">
+                  <article className="bg-card rounded-2xl overflow-hidden border border-border/50 hover:border-primary/50 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 h-full flex flex-col">
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <img
                         src={study.image_url || "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&auto=format"}
                         alt={study.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
                     <div className="p-6 flex flex-col flex-grow">
                       <div className="flex items-center gap-3 mb-3">
-                        <Badge variant="secondary">{study.category}</Badge>
+                        <Badge variant="secondary" className="font-medium">{study.category}</Badge>
                         <span className="flex items-center gap-1 text-xs text-muted-foreground">
                           <Clock className="h-3 w-3" />
                           {study.read_time} min read
                         </span>
                       </div>
-                      <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                      <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors duration-300 line-clamp-2">
                         {study.title}
                       </h3>
-                      <p className="text-muted-foreground text-sm line-clamp-2 flex-grow">
+                      <p className="text-muted-foreground text-sm line-clamp-2 flex-grow leading-relaxed">
                         {study.summary}
                       </p>
                     </div>
@@ -173,9 +177,13 @@ export default function CaseStudies() {
           )}
 
           {filteredStudies.length === 0 && (
-            <div className="text-center py-12">
+            <div className="text-center py-16">
+              <div className="p-4 rounded-full bg-muted inline-block mb-4">
+                <Clock className="h-8 w-8 text-muted-foreground" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">No case studies found</h3>
               <p className="text-muted-foreground">
-                No case studies found in this category.
+                Check back soon for more success stories in this category.
               </p>
             </div>
           )}
