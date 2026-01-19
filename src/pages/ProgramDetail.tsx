@@ -74,7 +74,7 @@ export default function ProgramDetail() {
   }
 
   const investmentOptions = program.investment_options as Array<{
-    type: string;
+    name: string;
     amount: string;
     description: string;
   }> | null;
@@ -88,16 +88,15 @@ export default function ProgramDetail() {
   const benefits = program.benefits as string[] | null;
   const requirements = program.requirements as string[] | null;
 
-  const getInvestmentIcon = (type: string) => {
-    switch (type.toLowerCase()) {
-      case "real estate":
-        return Building;
-      case "government fund":
-      case "donation":
-        return Landmark;
-      default:
-        return Coins;
+  const getInvestmentIcon = (name: string) => {
+    const lowerName = name.toLowerCase();
+    if (lowerName.includes("real estate") || lowerName.includes("property")) {
+      return Building;
     }
+    if (lowerName.includes("fund") || lowerName.includes("ndf") || lowerName.includes("donation") || lowerName.includes("nef") || lowerName.includes("ntf")) {
+      return Landmark;
+    }
+    return Coins;
   };
 
   return (
@@ -214,40 +213,30 @@ export default function ProgramDetail() {
               {investmentOptions && investmentOptions.length > 0 && (
                 <div>
                   <h2 className="text-2xl font-bold mb-6">Investment Options</h2>
-                  <Tabs defaultValue={investmentOptions[0].type} className="w-full">
-                    <TabsList className="w-full justify-start flex-wrap h-auto gap-2 bg-transparent p-0">
-                      {investmentOptions.map((option) => (
-                        <TabsTrigger
-                          key={option.type}
-                          value={option.type}
-                          className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-                        >
-                          {option.type}
-                        </TabsTrigger>
-                      ))}
-                    </TabsList>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {investmentOptions.map((option) => {
-                      const Icon = getInvestmentIcon(option.type);
+                      const Icon = getInvestmentIcon(option.name);
                       return (
-                        <TabsContent key={option.type} value={option.type} className="mt-6">
-                          <div className="p-6 rounded-xl border bg-card">
-                            <div className="flex items-start gap-4">
-                              <div className="p-3 rounded-lg bg-primary/10">
-                                <Icon className="h-6 w-6 text-primary" />
-                              </div>
-                              <div className="flex-1">
-                                <h3 className="font-semibold text-lg mb-1">{option.type}</h3>
-                                <p className="text-2xl font-bold text-primary mb-3">
-                                  {option.amount}
-                                </p>
-                                <p className="text-muted-foreground">{option.description}</p>
-                              </div>
+                        <div 
+                          key={option.name} 
+                          className="p-6 rounded-xl border bg-card hover:border-primary/50 hover:shadow-lg transition-all duration-300 group"
+                        >
+                          <div className="flex items-start gap-4">
+                            <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                              <Icon className="h-6 w-6 text-primary" />
+                            </div>
+                            <div className="flex-1">
+                              <h3 className="font-semibold text-lg mb-1">{option.name}</h3>
+                              <p className="text-2xl font-bold text-primary mb-3">
+                                {option.amount}
+                              </p>
+                              <p className="text-muted-foreground text-sm">{option.description}</p>
                             </div>
                           </div>
-                        </TabsContent>
+                        </div>
                       );
                     })}
-                  </Tabs>
+                  </div>
                 </div>
               )}
 
