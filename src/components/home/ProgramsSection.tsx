@@ -5,7 +5,7 @@ import { ProgramCard } from "@/components/programs/ProgramCard";
 import { ProgramFilters } from "@/components/programs/ProgramFilters";
 import { Skeleton } from "@/components/ui/skeleton";
 
-type FilterCategory = "all" | "citizenship" | "residency";
+type FilterCategory = "all" | "citizenship" | "residency" | "coming_soon";
 
 export function ProgramsSection() {
   const [filter, setFilter] = useState<FilterCategory>("all");
@@ -25,8 +25,14 @@ export function ProgramsSection() {
 
   const filteredPrograms = programs?.filter((program) => {
     if (filter === "all") return true;
-    return program.category === filter;
+    if (filter === "coming_soon") return program.status === "coming_soon";
+    return program.category === filter && program.status !== "coming_soon";
   });
+
+  const citizenshipCount = programs?.filter(p => p.category === "citizenship").length || 0;
+  const residencyCount = programs?.filter(p => p.category === "residency").length || 0;
+  const comingSoonCount = programs?.filter(p => p.status === "coming_soon").length || 0;
+  const totalPrograms = programs?.length || 0;
 
   return (
     <section id="programs" className="py-24 scroll-mt-20">
@@ -42,7 +48,16 @@ export function ProgramsSection() {
         </div>
 
         <div className="mb-10">
-          <ProgramFilters activeFilter={filter} onFilterChange={setFilter} />
+          <ProgramFilters 
+            activeFilter={filter} 
+            onFilterChange={setFilter}
+            counts={{
+              all: totalPrograms,
+              citizenship: citizenshipCount,
+              residency: residencyCount,
+              coming_soon: comingSoonCount,
+            }}
+          />
         </div>
 
         {isLoading ? (
@@ -72,6 +87,8 @@ export function ProgramsSection() {
                 imageUrl={program.image_url}
                 status={program.status}
                 isNew={program.is_new ?? false}
+                visaFreeCountries={program.visa_free_countries}
+                benefits={program.benefits}
               />
             ))}
           </div>
