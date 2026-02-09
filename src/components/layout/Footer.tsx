@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Globe, Mail, Phone, Linkedin, Twitter, Instagram, Youtube } from "lucide-react";
 import { Newsletter } from "@/components/home/Newsletter";
+import { CONTACT, SOCIAL_LINKS } from "@/lib/constants";
 
 const footerLinks = {
   programs: [
@@ -16,18 +17,18 @@ const footerLinks = {
     { name: "Contact", href: "/contact" },
   ],
   legal: [
-    { name: "Privacy Policy", href: "/legal" },
-    { name: "Terms of Service", href: "/legal" },
-    { name: "Disclaimer", href: "/legal" },
-    { name: "Cookie Policy", href: "/legal" },
+    { name: "Privacy Policy", href: "/legal#privacy" },
+    { name: "Terms of Service", href: "/legal#terms" },
+    { name: "Disclaimer", href: "/legal#disclaimer" },
+    { name: "Cookie Policy", href: "/legal#cookies" },
   ],
 };
 
 const socialLinks = [
-  { name: "LinkedIn", href: "https://linkedin.com", icon: Linkedin },
-  { name: "Twitter", href: "https://twitter.com", icon: Twitter },
-  { name: "Instagram", href: "https://instagram.com", icon: Instagram },
-  { name: "YouTube", href: "https://youtube.com", icon: Youtube },
+  { name: "LinkedIn", href: SOCIAL_LINKS.linkedin, icon: Linkedin },
+  { name: "Twitter", href: SOCIAL_LINKS.twitter, icon: Twitter },
+  { name: "Instagram", href: SOCIAL_LINKS.instagram, icon: Instagram },
+  { name: "YouTube", href: SOCIAL_LINKS.youtube, icon: Youtube },
 ];
 
 export function Footer() {
@@ -55,18 +56,18 @@ export function Footer() {
             {/* Contact Info */}
             <div className="space-y-2 pt-4">
               <a
-                href="mailto:info@globalcitizen.com"
+                href={`mailto:${CONTACT.email}`}
                 className="flex items-center gap-2 text-sm text-hero-foreground/70 hover:text-primary transition-colors"
               >
                 <Mail className="h-4 w-4" />
-                info@globalcitizen.com
+                {CONTACT.email}
               </a>
               <a
-                href="tel:+1234567890"
+                href={`tel:${CONTACT.phoneHref}`}
                 className="flex items-center gap-2 text-sm text-hero-foreground/70 hover:text-primary transition-colors"
               >
                 <Phone className="h-4 w-4" />
-                +1 (234) 567-890
+                {CONTACT.phoneDisplay}
               </a>
             </div>
 

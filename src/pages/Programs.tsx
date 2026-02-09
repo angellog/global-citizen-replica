@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Layout } from "@/components/layout/Layout";
 import { ProgramCard } from "@/components/programs/ProgramCard";
@@ -10,7 +11,9 @@ import { Globe, Shield, Clock, TrendingUp } from "lucide-react";
 type FilterCategory = "all" | "citizenship" | "residency" | "coming_soon";
 
 export default function Programs() {
-  const [filter, setFilter] = useState<FilterCategory>("all");
+  const [searchParams] = useSearchParams();
+  const initialCategory = (searchParams.get("category") as FilterCategory) || "all";
+  const [filter, setFilter] = useState<FilterCategory>(initialCategory);
   const [animatedStats, setAnimatedStats] = useState({ total: 0, citizenship: 0, residency: 0 });
 
   const { data: programs, isLoading } = useQuery({
@@ -74,7 +77,7 @@ export default function Programs() {
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-hero-foreground/5 border border-hero-foreground/10 text-hero-foreground/70 text-sm mb-6">
               <TrendingUp className="h-4 w-4" />
-              <span>Updated for 2025</span>
+              <span>Updated for 2026</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-hero-foreground mb-6 leading-tight">
               Citizenship & Residency

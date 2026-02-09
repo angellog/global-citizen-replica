@@ -3,6 +3,7 @@ import { Send, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 export function Newsletter() {
   const [email, setEmail] = useState("");
@@ -15,12 +16,31 @@ export function Newsletter() {
     if (!email) return;
 
     setIsLoading(true);
-    
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
-    setIsSubmitted(true);
+
+    const { error } = await supabase
+      .from("newsletter_subscribers")
+      .insert({ email });
+
     setIsLoading(false);
+
+    if (error) {
+      if (error.code === "23505") {
+        // Unique constraint — already subscribed
+        toast({
+          title: "Already subscribed!",
+          description: "This email is already on our list.",
+        });
+      } else {
+        toast({
+          title: "Something went wrong",
+          description: "Please try again later.",
+          variant: "destructive",
+        });
+      }
+      return;
+    }
+
+    setIsSubmitted(true);
     toast({
       title: "Successfully subscribed!",
       description: "You'll receive our latest updates and insights.",

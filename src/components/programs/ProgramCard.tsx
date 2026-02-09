@@ -38,12 +38,12 @@ export function ProgramCard({
   const topBenefits = benefits?.slice(0, 2);
 
   return (
-    <Link to={isComingSoon ? "#" : `/programs/${slug}`}>
+    <Link to={isComingSoon ? "/contact" : `/programs/${slug}`}>
       <Card
         className={cn(
           "group overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 h-full border-border/50",
           "bg-gradient-to-br from-card to-card/80",
-          isComingSoon && "opacity-75 cursor-not-allowed"
+          isComingSoon && "opacity-75"
         )}
       >
         <div className="relative aspect-[16/10] overflow-hidden">

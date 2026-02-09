@@ -2,6 +2,7 @@ import { Layout } from "@/components/layout/Layout";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Mail, Phone, MapPin, Clock, MessageSquare } from "lucide-react";
 import { CalendlyButton } from "@/components/common/CalendlyButton";
+import { CONTACT } from "@/lib/constants";
 
 const Contact = () => {
   return (
@@ -50,7 +51,7 @@ const Contact = () => {
                 <h3 className="font-semibold text-lg">Contact Information</h3>
                 <div className="space-y-4">
                   <a 
-                    href="mailto:info@globalcitizen.com" 
+                    href={`mailto:${CONTACT.email}`}
                     className="flex items-center gap-4 p-4 rounded-xl bg-card border hover:border-primary/50 transition-colors group"
                   >
                     <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
@@ -58,11 +59,11 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-medium">Email</p>
-                      <p className="text-muted-foreground">info@globalcitizen.com</p>
+                      <p className="text-muted-foreground">{CONTACT.email}</p>
                     </div>
                   </a>
                   <a 
-                    href="tel:+1234567890" 
+                    href={`tel:${CONTACT.phoneHref}`}
                     className="flex items-center gap-4 p-4 rounded-xl bg-card border hover:border-primary/50 transition-colors group"
                   >
                     <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
@@ -70,7 +71,7 @@ const Contact = () => {
                     </div>
                     <div>
                       <p className="font-medium">Phone</p>
-                      <p className="text-muted-foreground">+1 (234) 567-890</p>
+                      <p className="text-muted-foreground">{CONTACT.phoneDisplay}</p>
                     </div>
                   </a>
                   <div className="flex items-center gap-4 p-4 rounded-xl bg-card border">

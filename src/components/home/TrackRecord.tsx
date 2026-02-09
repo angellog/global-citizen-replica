@@ -1,10 +1,11 @@
 import { Users, DollarSign, Globe, TrendingUp } from "lucide-react";
+import { SITE_STATS } from "@/lib/constants";
 
 const stats = [
-  { icon: Users, value: "1,000+", label: "Successful Clients", suffix: "" },
-  { icon: DollarSign, value: "$300M+", label: "Invested for Clients", suffix: "" },
-  { icon: Globe, value: "$50B+", label: "Combined Net Worth", suffix: "" },
-  { icon: TrendingUp, value: "$30M+", label: "Saved in Taxes", suffix: "" },
+  { icon: Users, value: SITE_STATS.clients, label: "Successful Clients", suffix: "" },
+  { icon: DollarSign, value: SITE_STATS.invested, label: "Invested for Clients", suffix: "" },
+  { icon: Globe, value: SITE_STATS.netWorth, label: "Combined Net Worth", suffix: "" },
+  { icon: TrendingUp, value: SITE_STATS.taxSaved, label: "Saved in Taxes", suffix: "" },
 ];
 
 export function TrackRecord() {

@@ -1,5 +1,6 @@
 import { Calendar, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CONTACT } from "@/lib/constants";
 
 interface CalendlyButtonProps {
   className?: string;
@@ -16,7 +17,7 @@ export function CalendlyButton({
   showIcon = true,
   children 
 }: CalendlyButtonProps) {
-  const calendlyUrl = "https://calendly.com/globalcitizen/strategy-call"; // Replace with actual Calendly URL
+  const calendlyUrl = CONTACT.calendlyUrl;
 
   return (
     <Button

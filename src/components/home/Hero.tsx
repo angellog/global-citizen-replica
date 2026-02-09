@@ -66,7 +66,7 @@ export function Hero() {
                 <Shield className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <p className="font-semibold text-hero-foreground">15+ Vetted Programs</p>
+                <p className="font-semibold text-hero-foreground">20+ Vetted Programs</p>
                 <p className="text-sm text-hero-foreground/60">Government-approved only</p>
               </div>
             </div>

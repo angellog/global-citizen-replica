@@ -7,6 +7,7 @@ import { FounderSpotlight } from "@/components/home/FounderSpotlight";
 import { MediaLogos } from "@/components/home/MediaLogos";
 import { TeamSection } from "@/components/home/TeamSection";
 import { ScrollAnimationWrapper } from "@/components/home/ScrollAnimationWrapper";
+import { SITE_STATS } from "@/lib/constants";
 
 const values = [
   {
@@ -100,10 +101,10 @@ const About = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { icon: Shield, value: "15+", label: "Vetted Programs" },
-                  { icon: Users, value: "1,000+", label: "Families Served" },
-                  { icon: Globe, value: "30+", label: "Countries" },
-                  { icon: Award, value: "98%", label: "Success Rate" },
+                  { icon: Shield, value: SITE_STATS.programs, label: "Vetted Programs" },
+                  { icon: Users, value: SITE_STATS.clients, label: "Families Served" },
+                  { icon: Globe, value: SITE_STATS.countries, label: "Countries" },
+                  { icon: Award, value: SITE_STATS.successRate, label: "Success Rate" },
                 ].map((stat) => (
                   <div 
                     key={stat.label} 

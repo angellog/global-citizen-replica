@@ -196,7 +196,23 @@ export default function CaseStudyDetail() {
                   day: "numeric",
                 })}
               </div>
-              <Button variant="ghost" size="sm">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  if (navigator.share) {
+                    navigator.share({
+                      title: caseStudy.title,
+                      url: window.location.href,
+                    });
+                  } else {
+                    navigator.clipboard.writeText(window.location.href);
+                    // Simple feedback
+                    const btn = document.activeElement as HTMLButtonElement;
+                    if (btn) btn.textContent = "Link copied!";
+                  }
+                }}
+              >
                 <Share2 className="h-4 w-4 mr-2" />
                 Share
               </Button>
@@ -206,6 +222,17 @@ export default function CaseStudyDetail() {
           {/* Content */}
           <div className="prose prose-lg max-w-none">
             {caseStudy.content?.split("\n").map((paragraph, index) => {
+              // Helper to render inline bold (**text**)
+              const renderInline = (text: string) => {
+                const parts = text.split(/(\*\*[^*]+\*\*)/g);
+                return parts.map((part, i) => {
+                  if (part.startsWith("**") && part.endsWith("**")) {
+                    return <strong key={i}>{part.slice(2, -2)}</strong>;
+                  }
+                  return <span key={i}>{part}</span>;
+                });
+              };
+
               if (paragraph.startsWith("## ")) {
                 return (
                   <h2 key={index} className="text-2xl font-bold mt-8 mb-4">
@@ -219,35 +246,35 @@ export default function CaseStudyDetail() {
                     key={index}
                     className="border-l-4 border-primary pl-6 my-6 italic text-muted-foreground"
                   >
-                    {paragraph.replace("> ", "")}
+                    {renderInline(paragraph.replace("> ", ""))}
                   </blockquote>
                 );
               }
               if (paragraph.startsWith("- ")) {
                 return (
                   <li key={index} className="ml-6">
-                    {paragraph.replace("- ", "")}
+                    {renderInline(paragraph.replace("- ", ""))}
                   </li>
                 );
               }
-              if (paragraph.startsWith("*") && paragraph.endsWith("*")) {
+              if (paragraph.startsWith("*") && paragraph.endsWith("*") && !paragraph.startsWith("**")) {
                 return (
                   <p key={index} className="text-sm text-muted-foreground italic">
-                    {paragraph.replace(/\*/g, "")}
+                    {paragraph.replace(/^\*|\*$/g, "")}
                   </p>
                 );
               }
               if (paragraph.match(/^\d+\./)) {
                 return (
                   <li key={index} className="ml-6 list-decimal">
-                    {paragraph.replace(/^\d+\.\s*/, "")}
+                    {renderInline(paragraph.replace(/^\d+\.\s*/, ""))}
                   </li>
                 );
               }
               if (paragraph.trim()) {
                 return (
                   <p key={index} className="mb-4 text-foreground/80">
-                    {paragraph}
+                    {renderInline(paragraph)}
                   </p>
                 );
               }
