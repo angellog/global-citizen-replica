@@ -168,7 +168,7 @@ export default function Quiz() {
                   Book a Free Consultation
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
-                <Button size="lg" variant="outline" onClick={() => navigate("/#programs")}>
+                <Button size="lg" variant="outline" onClick={() => navigate("/programs")}>
                   Explore All Programs
                 </Button>
               </div>

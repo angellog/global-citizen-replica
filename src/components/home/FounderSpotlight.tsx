@@ -1,10 +1,11 @@
 import { Award, Globe, Users, TrendingUp } from "lucide-react";
+import { SITE_STATS } from "@/lib/constants";
 
 const achievements = [
-  { icon: Users, value: "1,000+", label: "Clients Served" },
-  { icon: Globe, value: "30+", label: "Countries" },
-  { icon: TrendingUp, value: "$300M+", label: "Investments Facilitated" },
-  { icon: Award, value: "15+", label: "Years Experience" },
+  { icon: Users, value: SITE_STATS.clients, label: "Clients Served" },
+  { icon: Globe, value: SITE_STATS.countries, label: "Countries" },
+  { icon: TrendingUp, value: SITE_STATS.invested, label: "Investments Facilitated" },
+  { icon: Award, value: SITE_STATS.yearsExperience, label: "Years Experience" },
 ];
 
 export function FounderSpotlight() {

@@ -1,7 +1,8 @@
 import { MessageCircle } from "lucide-react";
+import { CONTACT } from "@/lib/constants";
 
 export function WhatsAppButton() {
-  const phoneNumber = "1234567890"; // Replace with actual number
+  const phoneNumber = CONTACT.whatsappNumber;
   const message = encodeURIComponent("Hi! I'm interested in learning more about your citizenship and residency programs.");
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 

@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
+import { SITE_STATS } from "@/lib/constants";
 
 const stats = [
-  { value: "$30M+", label: "Saved in Taxes" },
-  { value: "$300M+", label: "Invested for Clients" },
-  { value: "1,000+", label: "Successful Cases" },
-  { value: "$50B+", label: "Combined Net Worth" },
+  { value: SITE_STATS.taxSaved, label: "Saved in Taxes" },
+  { value: SITE_STATS.invested, label: "Invested for Clients" },
+  { value: SITE_STATS.clients, label: "Successful Cases" },
+  { value: SITE_STATS.netWorth, label: "Combined Net Worth" },
 ];
 
 export function StatsTicker() {

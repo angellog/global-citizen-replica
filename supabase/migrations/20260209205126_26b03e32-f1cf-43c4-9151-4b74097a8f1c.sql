@@ -1,0 +1,28 @@
+
+-- Create newsletter_subscribers table
+CREATE TABLE public.newsletter_subscribers (
+  id UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()
+);
+
+-- Enable RLS
+ALTER TABLE public.newsletter_subscribers ENABLE ROW LEVEL SECURITY;
+
+-- Anyone can subscribe
+CREATE POLICY "Anyone can subscribe to newsletter"
+ON public.newsletter_subscribers
+FOR INSERT
+WITH CHECK (true);
+
+-- Admins can view subscribers
+CREATE POLICY "Admins can view newsletter subscribers"
+ON public.newsletter_subscribers
+FOR SELECT
+USING (has_role(auth.uid(), 'admin'::app_role));
+
+-- Admins can delete subscribers
+CREATE POLICY "Admins can delete newsletter subscribers"
+ON public.newsletter_subscribers
+FOR DELETE
+USING (has_role(auth.uid(), 'admin'::app_role));
