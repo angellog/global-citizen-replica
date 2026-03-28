@@ -1,60 +1,49 @@
 
 
-## Enhanced Admin Dashboard Plan
+## Clean Up Program Display Images
 
-The current Admin page (843 lines) has 3 tabs: Programs, Leads, and Team. We'll add 3 new tabs and an analytics section, splitting into separate component files to keep things manageable.
+### Problem
+Multiple programs have `NULL` images (showing a generic fallback) or potentially mismatched Unsplash photos that don't represent the intended country/program.
 
-### New Structure
+### Programs Needing Image Updates
 
-The monolithic `Admin.tsx` will be refactored into modular components:
+**NULL images (4 programs) — using generic fallback:**
+1. Antigua & Barbuda Citizenship
+2. Grenada Citizenship by Investment
+3. Malta Citizenship by Naturalization
+4. St. Kitts & Nevis Citizenship
 
-```text
-src/pages/Admin.tsx                          (main shell, stats, tabs)
-src/components/admin/AdminAnalytics.tsx       (NEW - charts section)
-src/components/admin/AdminNewsletterTab.tsx   (NEW - newsletter subscribers tab)
-src/components/admin/AdminQuizTab.tsx         (NEW - quiz responses tab)
-src/components/admin/AdminCaseStudiesTab.tsx  (NEW - case studies management tab)
-src/components/admin/ProgramFormDialog.tsx    (extracted from Admin.tsx)
-src/components/admin/TeamFormDialog.tsx       (extracted from Admin.tsx)
-src/components/admin/CaseStudyFormDialog.tsx  (NEW - create/edit case studies)
-```
+**Potentially mismatched images (6 programs) — need country-accurate replacements:**
+5. El Salvador Crypto Citizenship — current photo unclear origin
+6. Latvia Golden Visa — current photo unclear origin
+7. Paraguay Residency — current photo unclear origin
+8. São Tomé Citizenship — generic tropical beach, not São Tomé specific
+9. Serbia Exceptional Merit — current photo unclear origin
+10. Vanuatu Citizenship — generic beach, not Vanuatu specific
 
-### What Gets Added
+**Already correct (keep as-is):**
+- Greece (Santorini), Spain, Thailand, UAE (Dubai skyline), Turkey (Cappadocia), Hungary (Budapest), Portugal (Lisbon), Malaysia (KL Towers), Argentina (Buenos Aires), Botswana (safari), Caribbean hub (St. Kitts beach)
 
-**1. Analytics Section (above tabs)**
-- Replace the simple 4-stat cards with an expanded overview that includes:
-  - 6 stat cards: Programs, Leads, Team, Newsletter Subscribers, Quiz Responses, Case Studies
-  - **Leads Over Time** bar chart (recharts) - groups `contact_submissions.created_at` by month
-  - **Popular Programs** horizontal bar chart - counts leads per program using `contact_submissions.program_id`
+### Implementation
 
-**2. Newsletter Subscribers Tab**
-- Table listing email and subscription date
-- Delete button per subscriber
-- Export to CSV button (client-side download)
-- Total count badge
+Single database migration to update `image_url` for all 10 programs above with verified, country-representative Unsplash photos:
 
-**3. Quiz Responses Tab**
-- Table listing email, date, recommended programs, and a collapsible answers JSON viewer
-- Delete button per response (requires adding a DELETE RLS policy for admins on `quiz_responses`)
+| Program | New Image |
+|---|---|
+| Antigua & Barbuda | Antigua turquoise beach/harbor |
+| Grenada | Grenada coastline/St. George's |
+| Malta | Valletta harbor panorama |
+| St. Kitts & Nevis | St. Kitts coastline/Basseterre |
+| El Salvador | San Salvador cityscape with volcano |
+| Latvia | Riga old town skyline |
+| Paraguay | Asunción city skyline |
+| São Tomé | São Tomé tropical coastline |
+| Serbia | Belgrade Kalemegdan/cityscape |
+| Vanuatu | Vanuatu tropical island aerial |
 
-**4. Case Studies Tab**
-- Table listing title, category, published status, read time, and date
-- Toggle published/unpublished inline
-- Create/Edit dialog with fields: title, slug, category, summary, content, image URL, read time, published
-- Delete button
-
-### Database Changes
-
-One migration needed:
-- Add DELETE policy on `quiz_responses` for admins (currently admins can only SELECT)
+All images will use Unsplash URLs with `w=800&auto=format&fit=crop` parameters for consistent sizing.
 
 ### Technical Details
-
-- **Charts**: Uses `recharts` (already installed) with `BarChart` for leads-over-time and programs popularity
-- **Data queries**: All new tabs use `useQuery` with `enabled: !!user && isAdmin` guard
-- **CSV export**: Client-side `Blob` + download for newsletter subscribers
-- **Tabs update**: TabsList grows from 3 to 6 tabs (Programs, Leads, Team, Newsletter, Quiz, Case Studies), with an Analytics card section above
-- **Total files created**: 6 new component files
-- **Total files modified**: 1 (Admin.tsx - refactored to import new components)
-- **Migration**: 1 (admin DELETE policy on quiz_responses)
+- **Changes**: 1 database migration (10 UPDATE statements)
+- **No code changes** needed — `ProgramCard` and `ProgramDetail` already render `image_url` correctly
 
