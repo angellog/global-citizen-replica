@@ -31,9 +31,15 @@ const services = [
 
 export function ServicesPreview() {
   return (
-    <section className="py-24 hero-gradient">
-      <div className="container-tight">
+    <section className="py-24 hero-gradient relative overflow-hidden">
+      {/* Background glow */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-primary/5 blur-[100px]" />
+      </div>
+
+      <div className="container-tight relative">
         <div className="text-center max-w-2xl mx-auto mb-16">
+          <p className="text-primary font-medium mb-2 tracking-wide uppercase text-sm">What We Do</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-hero-foreground mb-4">
             Our Services
           </h2>
@@ -47,15 +53,15 @@ export function ServicesPreview() {
             <Link
               key={service.title}
               to={service.link}
-              className="group p-6 rounded-2xl bg-hero-foreground/5 border border-hero-foreground/10 hover:border-primary/50 transition-all duration-300 hover:bg-hero-foreground/10"
+              className="group p-6 rounded-2xl glass-card-dark hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/10"
             >
-              <div className="p-3 rounded-xl bg-primary/20 text-primary w-fit mb-4">
+              <div className="p-3 rounded-xl bg-gradient-to-br from-primary/25 to-primary/10 text-primary w-fit mb-4 group-hover:from-primary/40 group-hover:to-primary/20 transition-all duration-300">
                 <service.icon className="h-6 w-6" />
               </div>
               <h3 className="font-semibold text-lg text-hero-foreground mb-2 group-hover:text-primary transition-colors">
                 {service.title}
               </h3>
-              <p className="text-hero-foreground/60 text-sm mb-4">
+              <p className="text-hero-foreground/50 text-sm mb-4">
                 {service.description}
               </p>
               <span className="flex items-center gap-1 text-primary text-sm font-medium">

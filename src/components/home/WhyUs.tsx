@@ -29,9 +29,13 @@ const features = [
 
 export function WhyUs() {
   return (
-    <section className="py-24 bg-secondary/50">
-      <div className="container-tight">
+    <section className="py-24 bg-secondary/50 relative overflow-hidden">
+      {/* Subtle background texture */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-[0.03]" />
+      
+      <div className="container-tight relative">
         <div className="text-center max-w-2xl mx-auto mb-16">
+          <p className="text-primary font-medium mb-2 tracking-wide uppercase text-sm">Why Us</p>
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
             Why Choose Global Citizen?
           </h2>
@@ -45,10 +49,10 @@ export function WhyUs() {
           {features.map((feature, index) => (
             <div
               key={feature.title}
-              className="text-center p-6 rounded-2xl bg-background shadow-sm hover:shadow-md transition-shadow animate-fade-in"
+              className="text-center p-6 rounded-2xl bg-background border border-border hover:border-primary/40 transition-all duration-300 hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-1 animate-fade-in group"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 mb-6">
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br from-primary/15 to-primary/5 mb-6 group-hover:from-primary/25 group-hover:to-primary/10 transition-all duration-300">
                 <feature.icon className="h-7 w-7 text-primary" />
               </div>
               <h3 className="font-semibold text-lg mb-3">{feature.title}</h3>

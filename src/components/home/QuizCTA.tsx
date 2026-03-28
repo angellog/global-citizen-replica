@@ -6,23 +6,24 @@ export function QuizCTA() {
   return (
     <section className="py-16">
       <div className="container-tight">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary/80 p-8 md:p-12">
-          {/* Background decoration */}
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-white rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2" />
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary/90 to-accent/80 p-8 md:p-12">
+          {/* Animated background shapes */}
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-hero-foreground/10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3 animate-float" />
+            <div className="absolute bottom-0 left-0 w-72 h-72 bg-hero-foreground/10 rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/3 animate-float" style={{ animationDelay: "3s" }} />
+            <div className="absolute top-1/2 left-1/2 w-48 h-48 bg-hero-foreground/5 rounded-full blur-2xl animate-float" style={{ animationDelay: "1.5s" }} />
           </div>
           
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-white/20 text-white">
+              <div className="p-3 rounded-xl bg-hero-foreground/20 text-hero-foreground backdrop-blur-sm">
                 <Sparkles className="h-8 w-8" />
               </div>
               <div>
-                <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                <h2 className="text-2xl md:text-3xl font-bold text-hero-foreground mb-2">
                   Not sure which program is right for you?
                 </h2>
-                <p className="text-white/80 max-w-lg">
+                <p className="text-hero-foreground/80 max-w-lg">
                   Take our 2-minute quiz to discover the best citizenship and residency options based on your goals, budget, and timeline.
                 </p>
               </div>
@@ -31,7 +32,7 @@ export function QuizCTA() {
               size="lg"
               variant="secondary"
               asChild
-              className="shrink-0 bg-white text-primary hover:bg-white/90"
+              className="shrink-0 bg-hero-foreground text-primary hover:bg-hero-foreground/90 font-semibold shadow-lg"
             >
               <Link to="/quiz">
                 Take the Quiz
