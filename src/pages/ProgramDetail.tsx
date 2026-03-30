@@ -95,14 +95,17 @@ export default function ProgramDetail() {
     <Layout>
       {/* Enhanced Hero Section */}
       <section className="relative pt-20 pb-16 hero-gradient overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-96 h-96 bg-primary rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-10 w-64 h-64 bg-accent rounded-full blur-3xl" />
+        {/* Animated gradient orbs */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 right-1/5 w-[500px] h-[500px] rounded-full bg-primary/15 blur-[120px] animate-float" />
+          <div className="absolute bottom-1/4 left-1/6 w-[350px] h-[350px] rounded-full bg-accent/10 blur-[100px] animate-float" style={{ animationDelay: "2s" }} />
         </div>
         
+        {/* Grid dot overlay */}
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.03]" />
+        
         <div className="container-tight relative">
-          <Button variant="ghost" asChild className="text-hero-foreground/70 hover:text-hero-foreground mb-8 -ml-4">
+          <Button variant="ghost" asChild className="text-hero-foreground/70 hover:text-hero-foreground mb-8 -ml-4 animate-fade-in">
             <Link to="/programs">
               <ArrowLeft className="mr-2 h-4 w-4" />
               All Programs
@@ -112,7 +115,7 @@ export default function ProgramDetail() {
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-8">
             <div className="flex-1">
               {/* Badges */}
-              <div className="flex flex-wrap items-center gap-3 mb-6">
+              <div className="flex flex-wrap items-center gap-3 mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
                 <Badge 
                   variant={program.category === "citizenship" ? "default" : "secondary"} 
                   className="capitalize text-sm px-4 py-1.5"
@@ -124,36 +127,39 @@ export default function ProgramDetail() {
                     New Program
                   </Badge>
                 )}
-                <Badge variant="outline" className="text-hero-foreground/70 border-hero-foreground/20 text-sm px-4 py-1.5">
+                <Badge 
+                  variant="outline" 
+                  className="text-hero-foreground/70 border-primary/30 text-sm px-4 py-1.5 animate-shimmer bg-[length:200%_100%] bg-gradient-to-r from-transparent via-primary/10 to-transparent"
+                >
                   <Shield className="h-3.5 w-3.5 mr-1.5" />
                   Government Approved
                 </Badge>
               </div>
               
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-hero-foreground mb-6 leading-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-hero-foreground mb-6 leading-tight animate-fade-in" style={{ animationDelay: "0.2s" }}>
                 {program.title}
               </h1>
               
-              <div className="flex items-center gap-2 text-hero-foreground/70 text-lg mb-8">
+              <div className="flex items-center gap-2 text-hero-foreground/70 text-lg mb-8 animate-fade-in" style={{ animationDelay: "0.3s" }}>
                 <MapPin className="h-5 w-5" />
                 <span>{program.country}, {program.region}</span>
               </div>
 
               {program.short_description && (
-                <p className="text-hero-foreground/70 text-lg max-w-2xl leading-relaxed">
+                <p className="text-hero-foreground/70 text-lg max-w-2xl leading-relaxed animate-fade-in" style={{ animationDelay: "0.4s" }}>
                   {program.short_description}
                 </p>
               )}
             </div>
             
-            {/* CTA Card */}
-            <div className="lg:w-80 shrink-0">
-              <div className="p-6 rounded-2xl bg-hero-foreground/5 border border-hero-foreground/10 backdrop-blur-sm">
+            {/* CTA Card with glassmorphism */}
+            <div className="lg:w-80 shrink-0 animate-fade-in" style={{ animationDelay: "0.5s" }}>
+              <div className="p-6 rounded-2xl bg-hero-foreground/5 border border-primary/20 backdrop-blur-md shadow-xl shadow-primary/5 hover:border-primary/40 transition-all duration-300">
                 <div className="text-center mb-4">
                   <p className="text-hero-foreground/60 text-sm mb-1">Starting from</p>
-                  <p className="text-3xl font-bold text-hero-foreground">{program.investment_amount}</p>
+                  <p className="text-3xl font-bold text-hero-foreground glow-primary">{program.investment_amount}</p>
                 </div>
-                <Button size="lg" className="w-full" asChild>
+                <Button size="lg" className="w-full animate-pulse-glow" asChild>
                   <a href="#contact-form">Start Your Application</a>
                 </Button>
                 <p className="text-hero-foreground/50 text-xs text-center mt-3">
@@ -165,50 +171,30 @@ export default function ProgramDetail() {
         </div>
       </section>
 
-      {/* Key Stats Bar */}
-      <section className="bg-card border-b sticky top-16 z-40">
+      {/* Key Stats Bar with glassmorphism */}
+      <section className="bg-card/80 backdrop-blur-md border-b border-border/50 sticky top-16 z-40">
         <div className="container-tight py-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5">
-                <DollarSign className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wide">Investment</p>
-                <p className="font-semibold">{program.investment_amount}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5">
-                <Clock className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wide">Timeline</p>
-                <p className="font-semibold">{program.timeline}</p>
-              </div>
-            </div>
-            {program.visa_free_countries && (
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5">
-                  <Globe className="h-5 w-5 text-primary" />
+            {[
+              { icon: DollarSign, label: "Investment", value: program.investment_amount },
+              { icon: Clock, label: "Timeline", value: program.timeline },
+              ...(program.visa_free_countries ? [{ icon: Globe, label: "Visa-Free", value: `${program.visa_free_countries}+ Countries` }] : []),
+              ...(program.capital ? [{ icon: MapPin, label: "Capital", value: program.capital }] : []),
+            ].map((stat, index) => (
+              <div 
+                key={stat.label} 
+                className="group flex items-center gap-3 p-2 rounded-xl transition-all duration-300 hover:bg-muted/50 hover:shadow-sm"
+              >
+                <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 group-hover:from-primary/20 group-hover:to-primary/10 transition-colors group-hover:shadow-md group-hover:shadow-primary/10">
+                  <stat.icon className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide">Visa-Free</p>
-                  <p className="font-semibold">{program.visa_free_countries}+ Countries</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide">{stat.label}</p>
+                  <p className="font-semibold">{stat.value}</p>
                 </div>
+                {index < 3 && <div className="hidden md:block ml-auto w-px h-8 bg-border/50" />}
               </div>
-            )}
-            {program.capital && (
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5">
-                  <MapPin className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide">Capital</p>
-                  <p className="font-semibold">{program.capital}</p>
-                </div>
-              </div>
-            )}
+            ))}
           </div>
         </div>
       </section>
@@ -221,11 +207,11 @@ export default function ProgramDetail() {
             <div className="lg:col-span-2 space-y-12">
               {/* Program Image */}
               {program.image_url && (
-                <div className="aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl">
+                <div className="aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl group">
                   <img
                     src={program.image_url}
                     alt={program.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
               )}
@@ -278,7 +264,7 @@ export default function ProgramDetail() {
                     {requirements.map((req, index) => (
                       <div 
                         key={index} 
-                        className="flex items-start gap-4 p-4 rounded-xl bg-muted/50 border border-border/50"
+                        className="flex items-start gap-4 p-4 rounded-xl bg-muted/50 border border-border/50 transition-all duration-300 hover:border-primary/20 hover:shadow-sm"
                       >
                         <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-primary/10 text-primary text-sm font-bold shrink-0">
                           {index + 1}
@@ -307,7 +293,7 @@ export default function ProgramDetail() {
                       <AccordionItem 
                         key={index} 
                         value={`faq-${index}`}
-                        className="border border-border/50 rounded-xl px-4 data-[state=open]:bg-muted/50"
+                        className="border border-border/50 rounded-xl px-4 data-[state=open]:bg-muted/50 transition-all duration-300 hover:border-primary/20"
                       >
                         <AccordionTrigger className="text-left hover:no-underline py-4">
                           <span className="font-medium">{faq.question}</span>
@@ -325,9 +311,11 @@ export default function ProgramDetail() {
             {/* Right Column - Contact Form */}
             <div className="lg:col-span-1">
               <div id="contact-form" className="sticky top-36 space-y-6">
-                <div className="p-6 rounded-2xl border bg-card shadow-lg">
+                <div className="p-6 rounded-2xl border border-border/50 bg-card shadow-xl hover:border-primary/20 transition-all duration-300">
                   <div className="flex items-center gap-3 mb-4">
-                    <CheckCircle className="h-6 w-6 text-success" />
+                    <div className="p-2 rounded-lg bg-success/10">
+                      <CheckCircle className="h-5 w-5 text-success" />
+                    </div>
                     <h3 className="text-xl font-bold">Get Started Today</h3>
                   </div>
                   <p className="text-muted-foreground text-sm mb-6">
@@ -337,7 +325,7 @@ export default function ProgramDetail() {
                 </div>
                 
                 {/* Trust indicators */}
-                <div className="p-4 rounded-xl bg-muted/50 border border-border/50">
+                <div className="p-4 rounded-xl bg-muted/30 border border-border/50 backdrop-blur-sm">
                   <div className="flex items-center gap-3 text-sm text-muted-foreground">
                     <Shield className="h-5 w-5 text-success shrink-0" />
                     <span>Your information is secure and confidential</span>
@@ -350,8 +338,10 @@ export default function ProgramDetail() {
       </section>
 
       {/* Related Programs */}
-      <section className="py-16 bg-muted/30 border-t">
-        <div className="container-tight">
+      <section className="relative py-16 bg-muted/30 border-t overflow-hidden">
+        {/* Decorative orb */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/5 rounded-full blur-[100px]" />
+        <div className="container-tight relative">
           <RelatedPrograms 
             currentProgramId={program.id}
             category={program.category}
