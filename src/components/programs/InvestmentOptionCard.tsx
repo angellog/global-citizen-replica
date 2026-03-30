@@ -35,17 +35,17 @@ export function InvestmentOptionCard({ option, isPopular, index }: InvestmentOpt
     <div 
       className={cn(
         "relative p-6 rounded-2xl border transition-all duration-300 group",
-        "bg-gradient-to-br from-card to-card/80",
-        "hover:shadow-xl hover:-translate-y-1",
+        "bg-gradient-to-br from-card to-card/80 backdrop-blur-sm",
+        "hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1",
         isPopular 
-          ? "border-primary/50 ring-2 ring-primary/20" 
+          ? "border-primary/50 ring-2 ring-primary/20 hover:ring-primary/40" 
           : "border-border/50 hover:border-primary/30"
       )}
     >
-      {/* Popular badge */}
+      {/* Popular badge with glow */}
       {isPopular && (
         <div className="absolute -top-3 left-6">
-          <Badge className="bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg">
+          <Badge className="bg-gradient-to-r from-primary to-accent text-primary-foreground shadow-lg shadow-primary/30 animate-pulse-glow">
             <Star className="h-3 w-3 mr-1 fill-current" />
             Most Popular
           </Badge>
@@ -53,12 +53,12 @@ export function InvestmentOptionCard({ option, isPopular, index }: InvestmentOpt
       )}
       
       <div className="flex items-start gap-4">
-        {/* Icon container */}
+        {/* Icon container with glow */}
         <div className={cn(
           "p-4 rounded-xl transition-all duration-300",
           "bg-gradient-to-br from-primary/10 to-primary/5",
           "group-hover:from-primary/20 group-hover:to-primary/10",
-          "group-hover:scale-110"
+          "group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-primary/20"
         )}>
           <Icon className="h-7 w-7 text-primary" />
         </div>
@@ -68,7 +68,7 @@ export function InvestmentOptionCard({ option, isPopular, index }: InvestmentOpt
             <h3 className="font-semibold text-lg group-hover:text-primary transition-colors">
               {option.name}
             </h3>
-            <p className="text-3xl font-bold text-primary mt-1">
+            <p className="text-3xl font-bold text-primary mt-1 glow-primary">
               {option.amount}
             </p>
           </div>
@@ -79,8 +79,8 @@ export function InvestmentOptionCard({ option, isPopular, index }: InvestmentOpt
         </div>
       </div>
       
-      {/* Hover gradient border effect */}
-      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-accent/0 opacity-0 group-hover:opacity-10 transition-opacity pointer-events-none" />
+      {/* Hover gradient overlay */}
+      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/0 to-accent/0 opacity-0 group-hover:opacity-5 transition-opacity pointer-events-none" />
     </div>
   );
 }

@@ -46,11 +46,11 @@ const getBenefitCategory = (benefit: string) => {
 };
 
 const categoryColors = {
-  travel: "from-blue-500/20 to-blue-500/5 border-blue-500/30",
-  business: "from-amber-500/20 to-amber-500/5 border-amber-500/30",
-  family: "from-pink-500/20 to-pink-500/5 border-pink-500/30",
-  financial: "from-green-500/20 to-green-500/5 border-green-500/30",
-  general: "from-primary/20 to-primary/5 border-primary/30",
+  travel: "from-blue-500/20 to-blue-500/5 border-blue-500/20 hover:border-blue-500/40 hover:shadow-blue-500/10",
+  business: "from-amber-500/20 to-amber-500/5 border-amber-500/20 hover:border-amber-500/40 hover:shadow-amber-500/10",
+  family: "from-pink-500/20 to-pink-500/5 border-pink-500/20 hover:border-pink-500/40 hover:shadow-pink-500/10",
+  financial: "from-green-500/20 to-green-500/5 border-green-500/20 hover:border-green-500/40 hover:shadow-green-500/10",
+  general: "from-primary/20 to-primary/5 border-primary/20 hover:border-primary/40 hover:shadow-primary/10",
 };
 
 const iconColors = {
@@ -75,12 +75,14 @@ export function BenefitsGrid({ benefits }: BenefitsGridProps) {
               key={index}
               className={cn(
                 "flex items-start gap-4 p-4 rounded-xl border transition-all duration-300",
-                "bg-gradient-to-br hover:scale-[1.02] hover:shadow-md",
-                categoryColors[category]
+                "bg-gradient-to-br hover:scale-[1.02] hover:shadow-lg",
+                categoryColors[category],
+                "animate-fade-in"
               )}
+              style={{ animationDelay: `${index * 0.05}s` }}
             >
               <div className={cn(
-                "p-2 rounded-lg bg-background/80 shrink-0",
+                "p-2 rounded-lg bg-background/80 shrink-0 transition-transform duration-300 group-hover:scale-110",
                 iconColors[category]
               )}>
                 <Icon className="h-5 w-5" />

@@ -23,26 +23,27 @@ const filters: { value: FilterCategory; label: string; icon: typeof Globe }[] = 
 
 export function ProgramFilters({ activeFilter, onFilterChange, counts }: ProgramFiltersProps) {
   return (
-    <div className="flex flex-wrap gap-3 justify-center">
+    <div className="p-2 rounded-2xl bg-muted/50 border border-border/50 backdrop-blur-sm inline-flex flex-wrap gap-2 mx-auto w-full justify-center">
       {filters.map((filter) => {
         const count = counts?.[filter.value];
+        const isActive = activeFilter === filter.value;
         return (
           <button
             key={filter.value}
             onClick={() => onFilterChange(filter.value)}
             className={cn(
-              "flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300",
-              activeFilter === filter.value
+              "relative flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300",
+              isActive
                 ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-105"
-                : "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:scale-105"
+                : "bg-transparent text-muted-foreground hover:bg-secondary hover:text-foreground hover:scale-105"
             )}
           >
             <filter.icon className="h-4 w-4" />
             <span>{filter.label}</span>
             {count !== undefined && count > 0 && (
               <span className={cn(
-                "ml-1 px-2 py-0.5 rounded-full text-xs",
-                activeFilter === filter.value
+                "ml-1 px-2 py-0.5 rounded-full text-xs transition-colors",
+                isActive
                   ? "bg-primary-foreground/20"
                   : "bg-muted"
               )}>

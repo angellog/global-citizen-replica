@@ -13,7 +13,6 @@ export function RelatedPrograms({ currentProgramId, category, region }: RelatedP
   const { data: programs, isLoading } = useQuery({
     queryKey: ["related-programs", currentProgramId, category, region],
     queryFn: async () => {
-      // First try to get programs in the same region and category
       const { data: regionPrograms, error: regionError } = await supabase
         .from("programs")
         .select("*")
@@ -25,7 +24,6 @@ export function RelatedPrograms({ currentProgramId, category, region }: RelatedP
 
       if (regionError) throw regionError;
 
-      // If we don't have enough, get more from the same category
       if (regionPrograms && regionPrograms.length < 3) {
         const { data: categoryPrograms, error: categoryError } = await supabase
           .from("programs")
@@ -73,21 +71,22 @@ export function RelatedPrograms({ currentProgramId, category, region }: RelatedP
         </span>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {programs.map((program) => (
-          <ProgramCard
-            key={program.id}
-            id={program.id}
-            title={program.title}
-            slug={program.slug}
-            category={program.category}
-            region={program.region}
-            shortDescription={program.short_description}
-            investmentAmount={program.investment_amount}
-            timeline={program.timeline}
-            imageUrl={program.image_url}
-            status={program.status}
-            isNew={program.is_new ?? false}
-          />
+        {programs.map((program, index) => (
+          <div key={program.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
+            <ProgramCard
+              id={program.id}
+              title={program.title}
+              slug={program.slug}
+              category={program.category}
+              region={program.region}
+              shortDescription={program.short_description}
+              investmentAmount={program.investment_amount}
+              timeline={program.timeline}
+              imageUrl={program.image_url}
+              status={program.status}
+              isNew={program.is_new ?? false}
+            />
+          </div>
         ))}
       </div>
     </div>

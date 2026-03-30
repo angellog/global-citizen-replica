@@ -41,11 +41,16 @@ export function ProgramCard({
     <Link to={isComingSoon ? "/contact" : `/programs/${slug}`}>
       <Card
         className={cn(
-          "group overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 h-full border-border/50",
+          "group relative overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 h-full border-border/50",
           "bg-gradient-to-br from-card to-card/80",
           isComingSoon && "opacity-75"
         )}
       >
+        {/* Gradient border glow on hover */}
+        <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/0 via-primary/0 to-accent/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-0" style={{ padding: "1px" }}>
+          <div className="absolute inset-[1px] rounded-xl bg-card" />
+        </div>
+
         <div className="relative aspect-[16/10] overflow-hidden">
           <img
             src={imageUrl || "https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&auto=format"}
@@ -87,7 +92,7 @@ export function ProgramCard({
           </div>
         </div>
 
-        <CardContent className="p-5 space-y-4">
+        <CardContent className="relative p-5 space-y-4">
           <div className="space-y-2">
             <h3 className="font-bold text-lg line-clamp-1 group-hover:text-primary transition-colors duration-300">
               {title}
@@ -114,7 +119,7 @@ export function ProgramCard({
 
           <div className="flex items-center justify-between pt-3 border-t border-border/50">
             <div className="flex items-center gap-1.5 text-sm">
-              <div className="p-1.5 rounded-lg bg-primary/10">
+              <div className="p-1.5 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
                 <DollarSign className="h-3.5 w-3.5 text-primary" />
               </div>
               <span className="font-bold">{investmentAmount}</span>
@@ -125,8 +130,8 @@ export function ProgramCard({
             </div>
           </div>
 
-          {/* Hover CTA */}
-          <div className="flex items-center justify-center gap-2 text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          {/* Hover CTA with glow */}
+          <div className="flex items-center justify-center gap-2 text-sm font-medium text-primary opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
             <span>Learn More</span>
             <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
           </div>
