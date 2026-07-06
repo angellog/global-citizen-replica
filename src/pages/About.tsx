@@ -45,14 +45,23 @@ const About = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="bg-hero text-hero-foreground py-24">
-        <div className="container-tight">
+      <section className="relative py-24 hero-gradient overflow-hidden">
+        {/* Animated gradient orbs */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-1/4 right-1/4 w-[500px] h-[500px] rounded-full bg-primary/12 blur-[120px] animate-float" />
+          <div className="absolute bottom-1/4 -left-1/6 w-[450px] h-[450px] rounded-full bg-accent/10 blur-[100px] animate-float" style={{ animationDelay: "2.5s" }} />
+        </div>
+
+        {/* Grid dot overlay */}
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.03]" />
+
+        <div className="container-tight relative">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-hero-foreground animate-fade-in-up">
               About <span className="text-gradient">Global Citizen</span>
             </h1>
-            <p className="text-xl text-hero-foreground/70">
-              Since 2009, we've been helping high-net-worth individuals and families 
+            <p className="text-xl text-hero-foreground/70 animate-fade-in-up" style={{ animationDelay: "100ms" }}>
+              Since 2009, we've been helping high-net-worth individuals and families
               secure their freedom through legitimate citizenship and residency by investment programs.
             </p>
           </div>
