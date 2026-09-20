@@ -1,0 +1,24 @@
+{
+	local_certs
+	admin off
+}
+
+:80 {
+	root * src
+	file_server
+
+	@spa not file {
+		try_files {path} /index.html
+	}
+
+	try_files {path} /index.html
+
+	header {
+		Cache-Control "no-cache"
+		X-Content-Type-Options "nosniff"
+	}
+
+	log {
+		output discard
+	}
+}
