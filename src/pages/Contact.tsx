@@ -8,12 +8,21 @@ const Contact = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="py-20 hero-gradient">
-        <div className="container-tight text-center">
-          <h1 className="text-4xl sm:text-5xl font-bold text-hero-foreground mb-4">
+      <section className="relative py-20 hero-gradient overflow-hidden">
+        {/* Animated gradient orbs */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute -top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-primary/12 blur-[120px] animate-float" />
+          <div className="absolute bottom-0 -right-1/6 w-[400px] h-[400px] rounded-full bg-accent/10 blur-[100px] animate-float" style={{ animationDelay: "1.5s" }} />
+        </div>
+
+        {/* Grid dot overlay */}
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.03]" />
+
+        <div className="container-tight relative text-center">
+          <h1 className="text-4xl sm:text-5xl font-bold text-hero-foreground mb-4 animate-fade-in-up">
             Let's Start Your Journey
           </h1>
-          <p className="text-hero-foreground/70 text-lg max-w-2xl mx-auto">
+          <p className="text-hero-foreground/70 text-lg max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: "100ms" }}>
             Book a free consultation with our citizenship experts and discover the best path to global freedom.
           </p>
         </div>

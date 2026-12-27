@@ -1,5 +1,9 @@
 # Welcome to your Lovable project
 
+## Project documentation
+
+Start with `CLAUDE.md` for repo conventions and non-negotiables. Full audit trail (architecture, security, code review, business analysis, roadmap): `ARCHITECTURE_SNAPSHOT.md`, `SECURITY_AUDIT.md`, `CODE_REVIEW.md`, `BUSINESS_REALITY.md`, `UPGRADE_ROADMAP.md`, `RUN_REPORT.md`. Copy `.env.example` to `.env` and fill in your Supabase project's values before running locally.
+
 ## Project info
 
 **URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID

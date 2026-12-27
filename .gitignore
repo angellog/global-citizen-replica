@@ -12,6 +12,18 @@ dist
 dist-ssr
 *.local
 
+# This project standardizes on npm (package-lock.json). Don't commit other
+# package managers' lockfiles.
+bun.lock
+bun.lockb
+yarn.lock
+pnpm-lock.yaml
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -14,7 +14,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 
 const formSchema = z.object({
@@ -32,7 +32,6 @@ interface ContactFormProps {
 
 export function ContactForm({ programId }: ContactFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -57,17 +56,14 @@ export function ContactForm({ programId }: ContactFormProps) {
 
       if (error) throw error;
 
-      toast({
-        title: "Message Sent!",
+      toast.success("Message Sent!", {
         description: "We'll get back to you within 24 hours.",
       });
 
       form.reset();
     } catch (error) {
-      toast({
-        title: "Error",
+      toast.error("Error", {
         description: "Something went wrong. Please try again.",
-        variant: "destructive",
       });
     } finally {
       setIsSubmitting(false);

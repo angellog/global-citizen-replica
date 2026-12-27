@@ -2,14 +2,13 @@ import { useState } from "react";
 import { Send, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
 export function Newsletter() {
   const [email, setEmail] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,23 +25,19 @@ export function Newsletter() {
     if (error) {
       if (error.code === "23505") {
         // Unique constraint — already subscribed
-        toast({
-          title: "Already subscribed!",
+        toast("Already subscribed!", {
           description: "This email is already on our list.",
         });
       } else {
-        toast({
-          title: "Something went wrong",
+        toast.error("Something went wrong", {
           description: "Please try again later.",
-          variant: "destructive",
         });
       }
       return;
     }
 
     setIsSubmitted(true);
-    toast({
-      title: "Successfully subscribed!",
+    toast.success("Successfully subscribed!", {
       description: "You'll receive our latest updates and insights.",
     });
   };
