@@ -5,6 +5,9 @@ All notable changes to this project are documented in this file. Format follows 
 ## [Unreleased]
 
 ### Added
+- Test suite (Vitest + Testing Library): 14 tests covering the three revenue-critical flows — ContactForm (submit/validation/error paths), Quiz (stepping, back-navigation, recommendation matching, save failure), and Auth (zod validation, sign-in success/failure, sign-up) — per `specs/next-horizon/` tasks 1-4. `npm test` runs them.
+- GitHub Actions CI (`.github/workflows/ci.yml`): lint, typecheck, build, and tests on every PR to `main` (task 5).
+- `supabase/functions/notify-new-lead/` Edge Function: emails a configurable recipient when a contact submission lands (task 8). **Not deployed** — deploying it, setting `RESEND_API_KEY`/`NOTIFY_EMAIL_TO` secrets, and creating the Database Webhook are manual follow-ups (task 9).
 - `.env.example` documenting required environment variables (names only).
 - Migration adding an index on `user_roles(user_id, role)` — written but **not yet applied** to the live Supabase project.
 - Spec-kit delivery package (`specs/next-horizon/`) for CI, test coverage, and a lead-notification pipeline.
